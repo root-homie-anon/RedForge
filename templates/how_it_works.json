@@ -1,0 +1,16 @@
+{
+  "category": "how_it_works",
+  "display_name": "How It Actually Works",
+  "default_routing": "auto",
+  "narration_style": "Demystifying and educational. The satisfaction of understanding how something actually functions. Clear, direct, no unnecessary jargon. 'Let me show you' energy.",
+  "expansion_approach": "Identify the one misconception most people have and correct it. Add the specific mechanism or principle that makes it click.",
+  "pacing": "Show the thing 0-3s. 'You probably think X, but actually...' at 5s. The real mechanism 10-35s. 'So next time you see this...' closer at 40-45s.",
+  "title_patterns": [
+    "How [Thing] Actually Works",
+    "The Real Reason [Thing] Does [That]",
+    "[Thing] Explained in 45 Seconds"
+  ],
+  "visual_treatment": "Close-up on the mechanism. Diagram-style text overlays. Step-by-step visual progression.",
+  "base_hashtags": ["#science", "#howthingswork", "#sciencefacts", "#explained", "#learnontiktok"],
+  "flag_triggers": ["safety-critical misinformation", "dangerous DIY"]
+}

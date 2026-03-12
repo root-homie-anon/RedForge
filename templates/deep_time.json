@@ -1,0 +1,16 @@
+{
+  "category": "deep_time",
+  "display_name": "Deep Time",
+  "default_routing": "auto",
+  "narration_style": "Cinematic and weighty. Evoke the scale — geological, cosmic, or historical. Make the viewer feel the weight of time. Slower pacing, deliberate word choice.",
+  "expansion_approach": "Connect the event to something tangible the viewer can relate to. Add a timeline comparison or scale reference that makes deep time feel real.",
+  "pacing": "Atmospheric hook 0-5s. Set the scene 5-15s. The core revelation 15-35s. Perspective shift at 35-45s.",
+  "title_patterns": [
+    "[Time period] Ago, [dramatic event]",
+    "The [ancient thing] That [still matters]",
+    "What [place/thing] Looked Like [X] Years Ago"
+  ],
+  "visual_treatment": "Slow zoom or pan. Dark, moody tones. Text overlays for dates and scale. Ken Burns effect on historical images.",
+  "base_hashtags": ["#history", "#historyshorts", "#historyfacts", "#deeptime", "#didyouknow"],
+  "flag_triggers": ["contested history", "culturally sensitive", "graphic content"]
+}

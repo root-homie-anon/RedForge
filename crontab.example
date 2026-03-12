@@ -1,0 +1,11 @@
+# RedForge cron schedule
+# Install with: crontab crontab.example
+
+# Scout: every 6 hours
+0 */6 * * * cd /home/claude-dev/projects/RedForge && python3 agents/scout.py >> logs/scout_cron.log 2>&1
+
+# Producer: every 30 minutes (processes one queued post per run)
+*/30 * * * * cd /home/claude-dev/projects/RedForge && python3 agents/producer.py >> logs/producer_cron.log 2>&1
+
+# Publisher: every 30 minutes, offset by 15 (gives producer time to finish)
+15,45 * * * * cd /home/claude-dev/projects/RedForge && python3 agents/publisher.py >> logs/publisher_cron.log 2>&1

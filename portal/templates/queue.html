@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2 class="section-title">{{ title }} ({{ posts | length }})</h2>
+
+{% if posts %}
+{% for post in posts %}
+<div class="card">
+    <div class="card-title">
+        <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a>
+    </div>
+    <div class="card-meta">
+        <span><span class="badge badge-{{ post.state }}">{{ post.state }}</span></span>
+        <span>Score: <span class="score {% if post.viral_score and post.viral_score >= 80 %}score-high{% elif post.viral_score and post.viral_score >= 65 %}score-mid{% else %}score-low{% endif %}">{{ "%.1f" | format(post.viral_score or 0) }}</span></span>
+        <span>Category: {{ post.category or '—' }}</span>
+        <span>r/{{ post.subreddit }}</span>
+        {% if post.youtube_video_id %}
+        <span><a href="https://youtube.com/shorts/{{ post.youtube_video_id }}" target="_blank">YouTube</a></span>
+        {% endif %}
+    </div>
+    {% if post.youtube_title %}
+    <div style="font-size: 0.85rem; color: #888; margin-top: 0.25rem;">{{ post.youtube_title }}</div>
+    {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="empty">No {{ title | lower }} posts</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Post {{ post.id }}{% endblock %}
+
+{% block content %}
+<h2 class="section-title">{{ post.title }}</h2>
+
+<div class="card">
+    <div class="detail-grid">
+        <div>
+            <div class="detail-label">State</div>
+            <div class="detail-value"><span class="badge badge-{{ post.state }}">{{ post.state }}</span></div>
+        </div>
+        <div>
+            <div class="detail-label">Viral Score</div>
+            <div class="detail-value"><span class="score {% if post.viral_score and post.viral_score >= 80 %}score-high{% elif post.viral_score and post.viral_score >= 65 %}score-mid{% else %}score-low{% endif %}">{{ "%.1f" | format(post.viral_score or 0) }}</span></div>
+        </div>
+        <div>
+            <div class="detail-label">Category</div>
+            <div class="detail-value">{{ post.category or '—' }} {% if post.category_confidence %}({{ "%.0f" | format(post.category_confidence * 100) }}%){% endif %}</div>
+        </div>
+        <div>
+            <div class="detail-label">Subreddit</div>
+            <div class="detail-value">r/{{ post.subreddit }}</div>
+        </div>
+        <div>
+            <div class="detail-label">Reddit</div>
+            <div class="detail-value"><a href="{{ post.permalink }}" target="_blank">{{ post.reddit_id }}</a></div>
+        </div>
+        <div>
+            <div class="detail-label">Author</div>
+            <div class="detail-value">{{ post.author or '—' }}</div>
+        </div>
+        <div>
+            <div class="detail-label">Upvotes</div>
+            <div class="detail-value">{{ "{:,}".format(post.score or 0) }} ({{ "%.0f" | format((post.upvote_ratio or 0) * 100) }}%)</div>
+        </div>
+        <div>
+            <div class="detail-label">Comments</div>
+            <div class="detail-value">{{ "{:,}".format(post.num_comments or 0) }}</div>
+        </div>
+        <div>
+            <div class="detail-label">Media Type</div>
+            <div class="detail-value">{{ post.media_type or '—' }}</div>
+        </div>
+        <div>
+            <div class="detail-label">Cross-posts</div>
+            <div class="detail-value">{{ post.cross_posts or 0 }}</div>
+        </div>
+    </div>
+
+    {% if post.flag_reason %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">Flag Reason</div>
+        <div class="detail-value">{{ post.flag_reason }}</div>
+    </div>
+    {% endif %}
+
+    {% if post.score_breakdown %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">Score Breakdown</div>
+        <div class="detail-value" style="font-family: monospace; font-size: 0.8rem;">
+            {% for key, val in post.score_breakdown.items() %}
+            {{ key }}: {{ "%.1f" | format(val) }}<br>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if post.media_url %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">Media</div>
+        <div class="detail-value">
+            {% if post.media_type == 'image' or post.media_type == 'gallery' %}
+            <img src="{{ post.media_url }}" alt="Post media" style="max-width: 400px; border-radius: 6px; margin-top: 0.5rem;">
+            {% else %}
+            <a href="{{ post.media_url }}" target="_blank">{{ post.media_url[:80] }}</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if post.narration_script %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">Narration Script</div>
+        <div class="detail-value">{{ post.narration_script }}</div>
+    </div>
+    {% endif %}
+
+    {% if post.youtube_title %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">YouTube Title</div>
+        <div class="detail-value">{{ post.youtube_title }}</div>
+    </div>
+    {% endif %}
+
+    {% if post.youtube_video_id %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">YouTube</div>
+        <div class="detail-value"><a href="https://youtube.com/shorts/{{ post.youtube_video_id }}" target="_blank">https://youtube.com/shorts/{{ post.youtube_video_id }}</a></div>
+    </div>
+    {% endif %}
+
+    {% if post.review_direction %}
+    <div style="margin-bottom: 1rem;">
+        <div class="detail-label">Review Direction</div>
+        <div class="detail-value">{{ post.review_direction }}</div>
+    </div>
+    {% endif %}
+</div>
+
+{% if post.state == 'flagged' %}
+<div class="card">
+    <h3 class="section-title">Review</h3>
+    <form action="{{ url_for('approve_post', post_id=post.id) }}" method="post">
+        <textarea name="direction" placeholder="Production direction — tone, emphasis, angle, what to highlight..." rows="3"></textarea>
+        <div class="actions">
+            <button type="submit" class="btn btn-approve">Approve & Queue</button>
+        </div>
+    </form>
+    <form action="{{ url_for('reject_post', post_id=post.id) }}" method="post" style="margin-top: 0.75rem;">
+        <textarea name="reason" placeholder="Rejection reason (optional)..." rows="2"></textarea>
+        <div class="actions">
+            <button type="submit" class="btn btn-reject">Reject</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+{% if state_log %}
+<div class="card">
+    <h3 class="section-title">State History</h3>
+    {% for entry in state_log %}
+    <div class="log-entry">
+        <strong>{{ entry.from_state or '—' }}</strong> → <strong>{{ entry.to_state }}</strong>
+        — {{ entry.note or '' }}
+        <span style="float: right; color: #444;">{{ entry.timestamp }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

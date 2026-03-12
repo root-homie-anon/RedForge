@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats">
+    {% for state in ['flagged', 'queued', 'in_production', 'ready', 'published', 'scored', 'rejected'] %}
+    <div class="stat">
+        <div class="stat-value">{{ stats.get(state, 0) }}</div>
+        <div class="stat-label">{{ state | replace('_', ' ') }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="section-title">Flagged for Review ({{ flagged | length }})</h2>
+
+{% if flagged %}
+{% for post in flagged %}
+<div class="card">
+    <div class="card-title">
+        <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a>
+    </div>
+    <div class="card-meta">
+        <span><span class="badge badge-flagged">flagged</span></span>
+        <span>Score: <span class="score {% if post.viral_score >= 80 %}score-high{% elif post.viral_score >= 65 %}score-mid{% else %}score-low{% endif %}">{{ "%.1f" | format(post.viral_score or 0) }}</span></span>
+        <span>Category: {{ post.category or '—' }}</span>
+        <span>r/{{ post.subreddit }}</span>
+        {% if post.flag_reason %}<span>Flag: {{ post.flag_reason }}</span>{% endif %}
+    </div>
+
+    <form action="{{ url_for('approve_post', post_id=post.id) }}" method="post" style="margin-bottom: 0.5rem;">
+        <textarea name="direction" placeholder="Production direction (optional) — tone, emphasis, angle..."></textarea>
+        <div class="actions">
+            <button type="submit" class="btn btn-approve">Approve & Queue</button>
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="btn btn-view">View Details</a>
+        </div>
+    </form>
+    <form action="{{ url_for('reject_post', post_id=post.id) }}" method="post" style="display: inline;">
+        <input type="hidden" name="reason" value="">
+        <button type="submit" class="btn btn-reject">Reject</button>
+    </form>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty">No posts flagged for review</div>
+{% endif %}
+{% endblock %}

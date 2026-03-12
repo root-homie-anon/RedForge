@@ -1,0 +1,16 @@
+{
+  "category": "right_now",
+  "display_name": "Right Now",
+  "default_routing": "flag",
+  "narration_style": "Current and contextual. Urgency without clickbait. Connect to why this matters right now. News-adjacent but with depth, not just headlines.",
+  "expansion_approach": "Add the context that news headlines miss. Connect to a trend, explain the implications, or provide the backstory that makes the current event meaningful.",
+  "pacing": "Breaking news energy 0-3s. Context dump 5-20s. 'Here's why this matters' 20-35s. Forward-looking closer 35-45s.",
+  "title_patterns": [
+    "This Just Happened and Nobody's Talking About It",
+    "Why [Current Event] Changes Everything",
+    "[Topic] Just Got [Adjective] — Here's Why"
+  ],
+  "visual_treatment": "Source footage or screenshot. News-style text overlays. Urgency in pacing but not in gimmicks.",
+  "base_hashtags": ["#news", "#currentevents", "#trending", "#breakingnews", "#todayilearned"],
+  "flag_triggers": ["always flag — human reviews timeliness and accuracy"]
+}

@@ -1,0 +1,11 @@
+.env
+.youtube_token.json
+client_secret.json
+jobqueue/redforge.db
+jobqueue/redforge.db-wal
+jobqueue/redforge.db-shm
+output/
+logs/
+__pycache__/
+*.pyc
+.claude/

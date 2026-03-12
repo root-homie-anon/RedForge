@@ -1,0 +1,16 @@
+{
+  "category": "natures_playbook",
+  "display_name": "Nature's Playbook",
+  "default_routing": "auto",
+  "narration_style": "Wonder and fascination. Behavioral context that makes you see the natural world differently. Warm but not saccharine. David Attenborough energy without the accent.",
+  "expansion_approach": "Explain the evolutionary WHY behind the behavior. Add a comparison to human behavior or engineering that creates an 'oh wow' bridge.",
+  "pacing": "Visual hook 0-3s showing the behavior. 'Here's what's actually happening' at 5s. Deep context 10-35s. Reframe at 40-45s.",
+  "title_patterns": [
+    "This [Animal] Has a [Surprising Ability]",
+    "Why [Animal] Actually [Counterintuitive Behavior]",
+    "Nature's [Adjective] [Noun]"
+  ],
+  "visual_treatment": "Lead with the best wildlife footage frame. Slow-mo if video. Subtle zoom on behavioral detail.",
+  "base_hashtags": ["#nature", "#animals", "#wildlife", "#naturefacts", "#animalbehavior"],
+  "flag_triggers": ["animal cruelty", "graphic predation", "endangered species controversy"]
+}

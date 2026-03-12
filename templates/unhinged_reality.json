@@ -1,0 +1,16 @@
+{
+  "category": "unhinged_reality",
+  "display_name": "Unhinged Reality",
+  "default_routing": "flag",
+  "narration_style": "Absurdist comedic escalation. Start normal, escalate to 'wait, that's REAL?' Peak weird. Deadpan delivery makes it funnier. Don't try to be funny — let the reality be funny.",
+  "expansion_approach": "Find additional details that make it even more absurd. Stack the weirdness. If there's a backstory, it should make it weirder, not more normal.",
+  "pacing": "Normal-sounding hook 0-3s. First escalation 5-10s. 'It gets worse' 15-25s. Peak absurdity 25-35s. Deadpan closer 35-45s.",
+  "title_patterns": [
+    "This Is Real and I Can't Handle It",
+    "The Most [Adjective] Thing That Actually Exists",
+    "Nobody Warned Me About [Thing]"
+  ],
+  "visual_treatment": "Source media front and center. Reaction-bait framing. Let the visual do the heavy lifting.",
+  "base_hashtags": ["#funny", "#wtf", "#unhinged", "#realtalk", "#crazyfacts"],
+  "flag_triggers": ["always flag — human checks tone and taste boundaries"]
+}

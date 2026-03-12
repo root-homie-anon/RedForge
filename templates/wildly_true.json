@@ -1,0 +1,16 @@
+{
+  "category": "wildly_true",
+  "display_name": "Wildly True",
+  "default_routing": "auto",
+  "narration_style": "Build from disbelief to proof to mind-blown. Start with skepticism, present the evidence, land the 'holy shit' moment. Conversational, not academic.",
+  "expansion_approach": "Find the one additional fact that makes it even more unbelievable. Add scientific backing or historical context that deepens the surprise.",
+  "pacing": "Hook in first 3 seconds with the claim. Evidence at 15s. Payoff at 35s. Closer at 40-45s.",
+  "title_patterns": [
+    "The [X] That [surprising fact]",
+    "Why [thing] Actually [subverts expectation]",
+    "This [subject] Will [reaction]"
+  ],
+  "visual_treatment": "Start with the source image/video. Zoom on key detail at evidence moment. Text overlay for the key stat.",
+  "base_hashtags": ["#facts", "#didyouknow", "#mindblown", "#wildlytrue", "#interestingfacts"],
+  "flag_triggers": ["medical claim", "political", "unverifiable"]
+}

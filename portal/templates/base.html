@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedForge — {% block title %}Portal{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f13; color: #e0e0e0; min-height: 100vh; }
+        a { color: #ff4444; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .nav { background: #1a1a24; border-bottom: 1px solid #2a2a3a; padding: 1rem 2rem; display: flex; align-items: center; gap: 2rem; }
+        .nav-brand { font-size: 1.3rem; font-weight: 700; color: #ff4444; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: #999; font-size: 0.9rem; }
+        .nav-links a:hover { color: #fff; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        .flash { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.9rem; }
+        .flash-success { background: #1a3a1a; border: 1px solid #2a5a2a; color: #6ddb6d; }
+        .flash-error { background: #3a1a1a; border: 1px solid #5a2a2a; color: #db6d6d; }
+
+        .stats { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .stat { background: #1a1a24; border: 1px solid #2a2a3a; border-radius: 8px; padding: 1rem 1.5rem; min-width: 120px; text-align: center; }
+        .stat-value { font-size: 1.8rem; font-weight: 700; color: #fff; }
+        .stat-label { font-size: 0.75rem; text-transform: uppercase; color: #666; margin-top: 0.25rem; letter-spacing: 0.05em; }
+
+        .card { background: #1a1a24; border: 1px solid #2a2a3a; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+        .card-title { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+        .card-meta { font-size: 0.8rem; color: #666; display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .card-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+        .badge-flagged { background: #3a2a1a; color: #ffaa44; border: 1px solid #5a3a1a; }
+        .badge-queued { background: #1a2a3a; color: #44aaff; border: 1px solid #1a3a5a; }
+        .badge-published { background: #1a3a1a; color: #44ff88; border: 1px solid #1a5a2a; }
+        .badge-scored { background: #2a2a2a; color: #999; border: 1px solid #3a3a3a; }
+        .badge-rejected { background: #3a1a1a; color: #ff4444; border: 1px solid #5a1a1a; }
+        .badge-in_production { background: #2a1a3a; color: #bb77ff; border: 1px solid #3a1a5a; }
+        .badge-ready { background: #1a3a2a; color: #44ffaa; border: 1px solid #1a5a3a; }
+
+        .score { font-weight: 700; }
+        .score-high { color: #ff4444; }
+        .score-mid { color: #ffaa44; }
+        .score-low { color: #666; }
+
+        .actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+        .btn { padding: 0.5rem 1.25rem; border-radius: 6px; border: none; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .btn-approve { background: #22aa44; color: #fff; }
+        .btn-approve:hover { background: #1a8a36; }
+        .btn-reject { background: #333; color: #999; border: 1px solid #444; }
+        .btn-reject:hover { background: #444; color: #fff; }
+        .btn-view { background: #2a2a3a; color: #ccc; }
+        .btn-view:hover { background: #3a3a4a; }
+
+        textarea { width: 100%; background: #12121a; border: 1px solid #2a2a3a; color: #e0e0e0; border-radius: 6px; padding: 0.75rem; font-family: inherit; font-size: 0.85rem; resize: vertical; min-height: 60px; }
+        textarea:focus { outline: none; border-color: #ff4444; }
+
+        .section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: #fff; }
+        .empty { color: #444; text-align: center; padding: 3rem; }
+
+        .log-entry { font-size: 0.8rem; color: #888; padding: 0.4rem 0; border-bottom: 1px solid #1a1a24; }
+        .log-entry:last-child { border-bottom: none; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .detail-label { font-size: 0.75rem; text-transform: uppercase; color: #666; letter-spacing: 0.05em; }
+        .detail-value { font-size: 0.9rem; color: #ccc; margin-top: 0.2rem; }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <span class="nav-brand">RedForge</span>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('queue_view') }}">Queue</a>
+            <a href="{{ url_for('published_view') }}">Published</a>
+        </div>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
